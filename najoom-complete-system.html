@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نجوم - النظام الكامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --card: #1e2130;
+    --border: #2a2d3e;
+    --green: #00d68f;
+    --green2: #00b377;
+    --blue: #4d9fff;
+    --gold: #ffcc00;
+    --red: #ff4d6a;
+    --purple: #a855f7;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Top nav */
+  .topnav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .app-logo {
+    font-size: 20px;
+    font-weight: 900;
+    padding: 16px 24px 16px 0;
+    border-left: 1px solid var(--border);
+    margin-left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-star {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .tab-btn {
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  .tab-badge {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* Pages */
+  .page { display: none; padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title { font-size: 16px; font-weight: 800; }
+
+  /* ===== PAGE 1: SETUP ===== */
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .setup-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .setup-step:hover { border-color: var(--green); }
+
+  .step-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: #000;
+  }
+
+  .step-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+
+  .step-done {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 24px; height: 24px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: #000;
+    font-weight: 800;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .setup-step.done .step-done { opacity: 1; }
+  .setup-step.done { border-color: var(--green); }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: block; color: var(--text); }
+
+  .form-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--green); }
+  .form-input::placeholder { color: var(--muted); }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-green { background: var(--green2); color: #000; }
+  .btn-green:hover { background: var(--green); }
+  .btn-blue { background: rgba(77,159,255,0.15); color: var(--blue); border: 1px solid var(--blue); }
+  .btn-blue:hover { background: var(--blue); color: #000; }
+  .btn-gold { background: rgba(255,204,0,0.15); color: var(--gold); border: 1px solid var(--gold); }
+  .btn-gold:hover { background: var(--gold); color: #000; }
+  .btn-red { background: rgba(255,77,106,0.15); color: var(--red); border: 1px solid var(--red); }
+  .btn-red:hover { background: var(--red); color: white; }
+  .btn-ghost { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+  .btn-sm { padding: 7px 14px; font-size: 12px; }
+
+  .info-box {
+    background: rgba(0,214,143,0.05);
+    border: 1px solid rgba(0,214,143,0.2);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .info-box strong { color: var(--green); }
+
+  /* ===== PAGE 2: ORDERS ===== */
+  .orders-toolbar {
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .filter-pill.active { background: var(--green2); color: #000; border-color: var(--green2); }
+  .filter-pill:hover:not(.active) { border-color: var(--green); color: var(--green); }
+
+  .search-box {
+    margin-right: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    outline: none;
+    width: 220px;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--green); }
+  .search-box::placeholder { color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    padding: 12px 20px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(42,45,62,0.6);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  .user-cell { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .user-name { font-size: 14px; font-weight: 600; }
+  .user-sub { font-size: 12px; color: var(--muted); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 700;
+  }
+  .b-pending { background: rgba(255,204,0,0.12); color: var(--gold); }
+  .b-active { background: rgba(0,214,143,0.12); color: var(--green); }
+  .b-rejected { background: rgba(255,77,106,0.12); color: var(--red); }
+  .b-pro { background: rgba(77,159,255,0.12); color: var(--blue); }
+  .b-year { background: rgba(168,85,247,0.12); color: var(--purple); }
+
+  .row-actions { display: flex; gap: 6px; }
+
+  /* ===== PAGE 3: WHATSAPP ===== */
+  .wa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .msg-template {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+  }
+
+  .msg-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .msg-bubble {
+    background: var(--card);
+    border-radius: 12px;
+    border-top-right-radius: 2px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    white-space: pre-line;
+    color: var(--text);
+  }
+
+  /* ===== PAGE 4: SHEETS ===== */
+  .sheets-preview {
+    overflow-x: auto;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .fake-sheet {
+    min-width: 700px;
+  }
+
+  .sheet-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-row:last-child { border-bottom: none; }
+
+  .sheet-cell {
+    padding: 10px 14px;
+    font-size: 13px;
+    border-left: 1px solid var(--border);
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .sheet-cell:first-child { border-left: none; }
+  .sheet-header { background: var(--surface); font-weight: 700; font-size: 12px; color: var(--muted); }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .mini-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .mini-stat-val { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
+  .mini-stat-label { font-size: 12px; color: var(--muted); }
+
+  /* Modal */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    width: 500px;
+    max-width: 95vw;
+    animation: pop 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+
+  @keyframes pop { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .modal-title { font-size: 18px; font-weight: 800; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; }
+
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .detail-item:last-child { border-bottom: none; }
+  .detail-key { color: var(--muted); }
+  .detail-val { font-weight: 700; }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-actions .btn { flex: 1; padding: 12px; font-size: 14px; justify-content: center; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green2);
+    color: #000;
+    padding: 12px 28px;
+    border-radius: 14px;
+    font-size: 14px; font-weight: 800;
+    z-index: 9999;
+    transition: transform 0.3s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .section-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    margin-top: 24px;
+  }
+
+  .section-title:first-child { margin-top: 0; }
+
+  .link-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .link-url { color: var(--blue); font-size: 13px; }
+  .link-label { color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 700px) {
+    .setup-grid, .wa-grid, .stats-row { grid-template-columns: 1fr; }
+    .topnav { overflow-x: auto; }
+    .search-box { width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="app-logo">
+    <div class="logo-star">⭐</div>
+    نجوم
+  </div>
+  <button class="tab-btn active" onclick="showPage('setup', this)">⚙️ الإعداد</button>
+  <button class="tab-btn" onclick="showPage('orders', this)">📋 الطلبات <span class="tab-badge" id="pendingBadge">3</span></button>
+  <button class="tab-btn" onclick="showPage('whatsapp', this)">💬 واتساب</button>
+  <button class="tab-btn" onclick="showPage('sheets', this)">📊 Google Sheets</button>
+  <button class="tab-btn" onclick="showPage('links', this)">🔗 الروابط</button>
+</div>
+
+<!-- PAGE 1: SETUP -->
+<div class="page active" id="page-setup">
+  <div style="margin-bottom:24px">
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">⚙️ إعداد النظام</h2>
+    <p style="color:var(--muted);font-size:14px">أدخل بياناتك مرة واحدة وسيعمل كل شيء تلقائياً</p>
+  </div>
+
+  <div class="setup-grid">
+    <!-- Step 1 -->
+    <div class="setup-step" id="step1-card">
+      <div class="step-done">✓</div>
+      <div class="step-num">1</div>
+      <div class="step-title">📱 معلومات واتساب</div>
+      <div class="step-desc">أدخل رقم واتساب الخاص بك لاستقبال إشعارات الطلبات الجديدة</div>
+      <div class="form-group">
+        <label class="form-label">رقم واتساب (مع رمز البلد)</label>
+        <input type="text" class="form-input" id="waNumber" placeholder="213555123456" value="213555123456">
+      </div>
+      <button class="btn btn-green btn-sm" onclick="saveStep(1)">✓ حفظ</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="setup-step" id="step2-card">
+      <div class="step-done">✓</div>
+      <div class="step-num">2</div>
+      <div class="step-title">🏦 حساب BaridiMob</div>
+      <div class="step-desc">أدخل رقم حسابك لعرضه للمشتركين عند الدفع</div>
+      <div class="form-group">
+        <label class="form-label">رقم CCP</label>
+        <input type="text" class="form-input" id="ccpNum" placeholder="123456789 / 01" value="123456789 / 01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الاسم على الحساب</label>
+        <input type="text" class="form-input" id="accName" placeholder="اسمك الكامل">
+      </div>
+      <button class="btn btn-green btn-sm" onclick="saveStep(2)">✓ حفظ</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="setup-step" id="step3-card">
+      <div class="step-done">✓</div>
+      <div class="step-num">3</div>
+      <div class="step-title">🤖 Claude API Key</div>
+      <div class="step-desc">احصل على مفتاح API مجاني من Anthropic لتشغيل الذكاء الاصطناعي في تطبيقك</div>
+      <div class="form-group">
+        <label class="form-label">API Key</label>
+        <input type="password" class="form-input" id="apiKey" placeholder="sk-ant-...">
+      </div>
+      <div class="info-box" style="margin-bottom:12px">
+        🔗 احصل على مفتاحك المجاني من:<br>
+        <strong>console.anthropic.com</strong>
+      </div>
+      <button class="btn btn-green btn-sm" onclick="saveStep(3)">✓ حفظ</button>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="setup-step" id="step4-card">
+      <div class="step-done">✓</div>
+      <div class="step-num">4</div>
+      <div class="step-title">📊 Google Sheets</div>
+      <div class="step-desc">أنشئ جدول بيانات مجاني لحفظ جميع الطلبات والمشتركين تلقائياً</div>
+      <div class="form-group">
+        <label class="form-label">رابط Google Sheet</label>
+        <input type="text" class="form-input" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+      </div>
+      <div class="info-box" style="margin-bottom:12px">
+        1️⃣ افتح <strong>sheets.google.com</strong><br>
+        2️⃣ أنشئ جدول جديد<br>
+        3️⃣ انسخ الرابط وضعه هنا
+      </div>
+      <button class="btn btn-green btn-sm" onclick="saveStep(4)">✓ حفظ</button>
+    </div>
+  </div>
+
+  <div class="info-box">
+    💡 <strong>كيف يعمل النظام بدون برمجة؟</strong><br>
+    المستخدم يدفع عبر BaridiMob ← يرسل إشعار الدفع عبر واتساب ← تفعّل حسابه من لوحة الطلبات ← يصله إشعار التفعيل تلقائياً
+  </div>
+</div>
+
+<!-- PAGE 2: ORDERS -->
+<div class="page" id="page-orders">
+  <div class="stats-row">
+    <div class="mini-stat">
+      <div class="mini-stat-val" style="color:var(--gold)">3</div>
+      <div class="mini-stat-label">⏳ معلقة</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-val" style="color:var(--green)">189</div>
+      <div class="mini-stat-label">✅ مفعّلة</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-val" style="color:var(--blue)">73,500</div>
+      <div class="mini-stat-label">💰 الإيرادات (دج)</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-val" style="color:var(--purple)">41</div>
+      <div class="mini-stat-label">👑 سنوي</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📋 جميع الطلبات</span>
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 تصدير CSV</button>
+    </div>
+    <div class="orders-toolbar">
+      <button class="filter-pill active" onclick="filterTable('all',this)">الكل</button>
+      <button class="filter-pill" onclick="filterTable('pending',this)">⏳ معلق (3)</button>
+      <button class="filter-pill" onclick="filterTable('active',this)">✅ مفعّل</button>
+      <button class="filter-pill" onclick="filterTable('rejected',this)">❌ مرفوض</button>
+      <input class="search-box" placeholder="🔍 بحث بالاسم أو الهاتف..." oninput="searchOrders(this.value)">
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>المستخدم</th>
+          <th>الخطة</th>
+          <th>المبلغ</th>
+          <th>الحالة</th>
+          <th>التاريخ</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PAGE 3: WHATSAPP -->
+<div class="page" id="page-whatsapp">
+  <div style="margin-bottom:24px">
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">💬 رسائل واتساب الجاهزة</h2>
+    <p style="color:var(--muted);font-size:14px">انسخ الرسالة وأرسلها للمشتركين بضغطة واحدة</p>
+  </div>
+
+  <div class="wa-grid">
+    <div>
+      <div class="section-title">رسائل التفعيل</div>
+
+      <div class="msg-template">
+        <div class="msg-label">✅ رسالة التفعيل</div>
+        <div class="msg-bubble">مرحباً [الاسم] 👋
+
+تم تفعيل اشتراكك في تطبيق نجوم بنجاح! 🎉
+
+📦 الخطة: برو شهري
+📅 تاريخ الانتهاء: [التاريخ]
+🔑 الإيميل: [الإيميل]
+
+يمكنك الآن الدخول والاستمتاع بجميع المميزات 🚀
+
+للدعم الفني: wa.me/213555123456</div>
+        <button class="btn btn-green btn-sm" onclick="copyMsg('activation')">📋 نسخ الرسالة</button>
+      </div>
+
+      <br>
+
+      <div class="msg-template">
+        <div class="msg-label">⏳ رسالة الاستلام</div>
+        <div class="msg-bubble">مرحباً [الاسم] 👋
+
+استلمنا طلب اشتراكك في نجوم ✅
+
+سيتم مراجعة التحويل وتفعيل حسابك خلال ساعتين إن شاء الله ⏱️
+
+رقم طلبك: #[رقم_الطلب]
+
+شكراً على ثقتك! ⭐</div>
+        <button class="btn btn-gold btn-sm" onclick="copyMsg('received')">📋 نسخ الرسالة</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">رسائل التذكير</div>
+
+      <div class="msg-template">
+        <div class="msg-label">🔔 تذكير انتهاء الاشتراك</div>
+        <div class="msg-bubble">مرحباً [الاسم] 👋
+
+اشتراكك في نجوم سينتهي بعد 3 أيام ⚠️
+
+لتجديد اشتراكك وعدم انقطاع خدمتك:
+💳 حوّل 500 دج لحساب BaridiMob:
+📮 123456789 / 01
+
+ثم أرسل لنا إشعار التحويل هنا 📸
+
+نتمنى لك التوفيق! 🌟</div>
+        <button class="btn btn-blue btn-sm" onclick="copyMsg('remind')">📋 نسخ الرسالة</button>
+      </div>
+
+      <br>
+
+      <div class="msg-template">
+        <div class="msg-label">❌ رسالة الرفض</div>
+        <div class="msg-bubble">مرحباً [الاسم] 👋
+
+نأسف، لم نتمكن من التحقق من التحويل ❌
+
+يرجى إرسال إشعار واضح من تطبيق BaridiMob يُظهر:
+✓ المبلغ
+✓ التاريخ
+✓ رقم العملية
+
+للمساعدة تواصل معنا مباشرة 🙏</div>
+        <button class="btn btn-red btn-sm" onclick="copyMsg('reject')">📋 نسخ الرسالة</button>
+      </div>
+
+      <br>
+
+      <div class="section-title">إرسال سريع للمشترك</div>
+      <div class="form-group">
+        <label class="form-label">رقم هاتف المشترك</label>
+        <input type="text" class="form-input" id="waTarget" placeholder="0555 123 456">
+      </div>
+      <button class="btn btn-green" onclick="openWA()" style="width:100%;justify-content:center">
+        📱 فتح واتساب مباشرة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: SHEETS -->
+<div class="page" id="page-sheets">
+  <div style="margin-bottom:24px">
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">📊 Google Sheets - قاعدة البيانات</h2>
+    <p style="color:var(--muted);font-size:14px">هكذا يجب أن يبدو جدولك لتنظيم المشتركين</p>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-header">
+      <span class="card-title">📋 النموذج المطلوب للجدول</span>
+      <button class="btn btn-green btn-sm" onclick="copySheetFormula()">📋 نسخ العناوين</button>
+    </div>
+    <div class="sheets-preview">
+      <div class="fake-sheet">
+        <div class="sheet-row">
+          <div class="sheet-cell sheet-header">رقم الطلب</div>
+          <div class="sheet-cell sheet-header">الاسم</div>
+          <div class="sheet-cell sheet-header">الهاتف</div>
+          <div class="sheet-cell sheet-header">الإيميل</div>
+          <div class="sheet-cell sheet-header">الخطة</div>
+          <div class="sheet-cell sheet-header">المبلغ</div>
+          <div class="sheet-cell sheet-header">الحالة</div>
+          <div class="sheet-cell sheet-header">تاريخ البداية</div>
+          <div class="sheet-cell sheet-header">تاريخ الانتهاء</div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell">#DZ-1001</div>
+          <div class="sheet-cell">أحمد بوزيد</div>
+          <div class="sheet-cell">0551 234 567</div>
+          <div class="sheet-cell">ahmed@gmail.com</div>
+          <div class="sheet-cell" style="color:var(--blue)">برو</div>
+          <div class="sheet-cell" style="color:var(--green)">500 دج</div>
+          <div class="sheet-cell" style="color:var(--green)">✅ مفعّل</div>
+          <div class="sheet-cell">01/03/2026</div>
+          <div class="sheet-cell">01/04/2026</div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell">#DZ-1002</div>
+          <div class="sheet-cell">سارة كريمي</div>
+          <div class="sheet-cell">0661 987 432</div>
+          <div class="sheet-cell">sara@gmail.com</div>
+          <div class="sheet-cell" style="color:var(--purple)">سنوي</div>
+          <div class="sheet-cell" style="color:var(--green)">3600 دج</div>
+          <div class="sheet-cell" style="color:var(--green)">✅ مفعّل</div>
+          <div class="sheet-cell">15/02/2026</div>
+          <div class="sheet-cell">15/02/2027</div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell">#DZ-1003</div>
+          <div class="sheet-cell">يوسف مرابط</div>
+          <div class="sheet-cell">0771 555 888</div>
+          <div class="sheet-cell">youssef@gmail.com</div>
+          <div class="sheet-cell" style="color:var(--blue)">برو</div>
+          <div class="sheet-cell" style="color:var(--gold)">500 دج</div>
+          <div class="sheet-cell" style="color:var(--gold)">⏳ معلق</div>
+          <div class="sheet-cell">-</div>
+          <div class="sheet-cell">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>📌 خطوات إنشاء الجدول:</strong><br>
+    1️⃣ افتح <strong>sheets.google.com</strong> وأنشئ جدولاً جديداً<br>
+    2️⃣ في السطر الأول أضف العناوين الموجودة أعلاه<br>
+    3️⃣ في كل مرة تفعّل مشتركاً أضف بياناته في سطر جديد<br>
+    4️⃣ استخدم الفلتر للبحث عن أي مشترك بسرعة<br>
+    5️⃣ ضع معادلة لتحديد المشتركين الذين سينتهي اشتراكهم قريباً
+  </div>
+</div>
+
+<!-- PAGE 5: LINKS -->
+<div class="page" id="page-links">
+  <div style="margin-bottom:24px">
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:6px">🔗 روابط مهمة</h2>
+    <p style="color:var(--muted);font-size:14px">جميع الخدمات المجانية التي تحتاجها لتشغيل تطبيقك</p>
+  </div>
+
+  <div class="section-title">🛠️ خدمات مجانية ضرورية</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">🤖 Claude API</div>
+        <div class="link-url">console.anthropic.com</div>
+        <div class="link-label">الذكاء الاصطناعي لتطبيقك</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://console.anthropic.com')">فتح</button>
+    </div>
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">🌐 Vercel</div>
+        <div class="link-url">vercel.com</div>
+        <div class="link-label">استضافة مجانية للموقع</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://vercel.com')">فتح</button>
+    </div>
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">📊 Google Sheets</div>
+        <div class="link-url">sheets.google.com</div>
+        <div class="link-label">قاعدة البيانات المجانية</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://sheets.google.com')">فتح</button>
+    </div>
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">💾 GitHub</div>
+        <div class="link-url">github.com</div>
+        <div class="link-label">حفظ الكود مجاناً</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://github.com')">فتح</button>
+    </div>
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">🔥 Firebase</div>
+        <div class="link-url">firebase.google.com</div>
+        <div class="link-label">تسجيل المستخدمين مجاناً</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://firebase.google.com')">فتح</button>
+    </div>
+
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">📧 Brevo</div>
+        <div class="link-url">brevo.com</div>
+        <div class="link-label">إرسال الإيميلات مجاناً</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="window.open('https://brevo.com')">فتح</button>
+    </div>
+  </div>
+
+  <div class="section-title">📱 تطبيقات ستحتاجها يومياً</div>
+  <div style="display:grid;gap:10px">
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">💬 واتساب بيزنس</div>
+        <div class="link-label">لإدارة المشتركين والرد على استفساراتهم</div>
+      </div>
+      <span class="badge b-active">مجاني</span>
+    </div>
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">📮 BaridiMob</div>
+        <div class="link-label">لاستقبال المدفوعات من المشتركين</div>
+      </div>
+      <span class="badge b-active">مجاني</span>
+    </div>
+    <div class="link-box">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">📊 Google Sheets App</div>
+        <div class="link-label">لمتابعة المشتركين من هاتفك</div>
+      </div>
+      <span class="badge b-active">مجاني</span>
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top:20px">
+    💰 <strong>التكلفة الإجمالية للبداية: 0 دج</strong><br>
+    كل الخدمات المذكورة أعلاه مجانية تماماً للبداية. ستحتاج للدفع فقط عندما تتجاوز الحدود المجانية (عادة بعد 100+ مشترك).
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">تفاصيل الطلب</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Data
+  const orders = [
+    { id:'DZ-1001', name:'أحمد بوزيد', phone:'0551 234 567', email:'ahmed@gmail.com', plan:'pro', amount:500, status:'pending', date:'منذ 5 د', color:'#1f6feb', init:'أب' },
+    { id:'DZ-1002', name:'سارة كريمي', phone:'0661 987 432', email:'sara@gmail.com', plan:'year', amount:3600, status:'active', date:'اليوم 10:30', color:'#9c27b0', init:'سك' },
+    { id:'DZ-1003', name:'يوسف مرابط', phone:'0771 555 888', email:'youssef@gmail.com', plan:'pro', amount:500, status:'pending', date:'منذ ساعة', color:'#2ea043', init:'يم' },
+    { id:'DZ-1004', name:'نور بلحاج', phone:'0555 321 654', email:'nour@gmail.com', plan:'year', amount:3600, status:'active', date:'أمس', color:'#e91e63', init:'نب' },
+    { id:'DZ-1005', name:'إسلام زروقي', phone:'0660 777 123', email:'islam@gmail.com', plan:'pro', amount:500, status:'pending', date:'أمس', color:'#ff5722', init:'إز' },
+    { id:'DZ-1006', name:'ريم حداد', phone:'0550 444 999', email:'reem@gmail.com', plan:'pro', amount:500, status:'rejected', date:'قبل يومين', color:'#795548', init:'رح' },
+    { id:'DZ-1007', name:'كريم منصوري', phone:'0770 888 222', email:'karim@gmail.com', plan:'year', amount:3600, status:'active', date:'قبل 3 أيام', color:'#00bcd4', init:'كم' },
+  ];
+
+  let currentFilter = 'all';
+  let selectedId = null;
+
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function statusBadge(s) {
+    const map = { pending:'b-pending', active:'b-active', rejected:'b-rejected' };
+    const label = { pending:'⏳ معلق', active:'✅ مفعّل', rejected:'❌ مرفوض' };
+    return `<span class="badge ${map[s]}">${label[s]}</span>`;
+  }
+
+  function planBadge(p) {
+    return p === 'pro'
+      ? `<span class="badge b-pro">🚀 برو</span>`
+      : `<span class="badge b-year">👑 سنوي</span>`;
+  }
+
+  function renderOrders(filter = 'all', search = '') {
+    let data = filter === 'all' ? orders : orders.filter(o => o.status === filter);
+    if (search) data = data.filter(o => o.name.includes(search) || o.phone.includes(search));
+    const tbody = document.getElementById('ordersBody');
+    tbody.innerHTML = data.map((o,i) => `
+      <tr id="tr-${o.id}">
+        <td style="color:var(--muted);font-size:12px">#${o.id}</td>
+        <td>
+          <div class="user-cell">
+            <div class="avatar" style="background:${o.color}">${o.init}</div>
+            <div>
+              <div class="user-name">${o.name}</div>
+              <div class="user-sub">${o.phone}</div>
+            </div>
+          </div>
+        </td>
+        <td>${planBadge(o.plan)}</td>
+        <td><strong>${o.amount.toLocaleString()} دج</strong></td>
+        <td>${statusBadge(o.status)}</td>
+        <td style="color:var(--muted);font-size:13px">${o.date}</td>
+        <td>
+          <div class="row-actions">
+            ${o.status === 'pending' ? `
+              <button class="btn btn-green btn-sm" onclick="approve('${o.id}')">✅ تفعيل</button>
+              <button class="btn btn-red btn-sm" onclick="reject('${o.id}')">❌</button>
+            ` : ''}
+            <button class="btn btn-ghost btn-sm" onclick="viewOrder('${o.id}')">👁</button>
+          </div>
+        </td>
+      </tr>
+    `).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:32px">لا توجد طلبات</td></tr>`;
+
+    // Update pending badge
+    const pendingCount = orders.filter(o => o.status === 'pending').length;
+    document.getElementById('pendingBadge').textContent = pendingCount;
+  }
+
+  function filterTable(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderOrders(f);
+  }
+
+  function searchOrders(val) {
+    renderOrders(currentFilter, val);
+  }
+
+  function approve(id) {
+    const o = orders.find(x => x.id === id);
+    o.status = 'active';
+    renderOrders(currentFilter);
+    showToast(`✅ تم تفعيل اشتراك ${o.name}!`);
+    closeModal();
+  }
+
+  function reject(id) {
+    const o = orders.find(x => x.id === id);
+    o.status = 'rejected';
+    renderOrders(currentFilter);
+    showToast(`❌ تم رفض طلب ${o.name}`);
+    closeModal();
+  }
+
+  function viewOrder(id) {
+    selectedId = id;
+    const o = orders.find(x => x.id === id);
+    document.getElementById('modalTitle').textContent = `طلب #${o.id}`;
+    document.getElementById('modalBody').innerHTML = `
+      <div class="detail-item"><span class="detail-key">الاسم</span><span class="detail-val">${o.name}</span></div>
+      <div class="detail-item"><span class="detail-key">الهاتف</span><span class="detail-val">${o.phone}</span></div>
+      <div class="detail-item"><span class="detail-key">الإيميل</span><span class="detail-val">${o.email}</span></div>
+      <div class="detail-item"><span class="detail-key">الخطة</span><span class="detail-val">${o.plan === 'pro' ? 'برو شهري' : 'سنوي'}</span></div>
+      <div class="detail-item"><span class="detail-key">المبلغ</span><span class="detail-val">${o.amount.toLocaleString()} دج</span></div>
+      <div class="detail-item"><span class="detail-key">الحالة</span><span class="detail-val">${o.status === 'pending' ? '⏳ معلق' : o.status === 'active' ? '✅ مفعّل' : '❌ مرفوض'}</span></div>
+      <div class="detail-item"><span class="detail-key">التاريخ</span><span class="detail-val">${o.date}</span></div>
+    `;
+    document.getElementById('modalActions').innerHTML = o.status === 'pending' ? `
+      <button class="btn btn-green" onclick="approve('${o.id}')">✅ تفعيل الاشتراك</button>
+      <button class="btn btn-red" onclick="reject('${o.id}')">❌ رفض</button>
+    ` : `<button class="btn btn-ghost" onclick="closeModal()" style="flex:1;justify-content:center">إغلاق</button>`;
+    document.getElementById('overlay').classList.add('open');
+  }
+
+  function closeOverlay(e) { if (e.target.id === 'overlay') closeModal(); }
+  function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+
+  function saveStep(n) {
+    document.getElementById('step' + n + '-card').classList.add('done');
+    showToast('✅ تم الحفظ بنجاح!');
+  }
+
+  function copyMsg(type) {
+    const msgs = {
+      activation: 'مرحباً [الاسم] 👋\n\nتم تفعيل اشتراكك في تطبيق نجوم بنجاح! 🎉\n\n📦 الخطة: برو شهري\n📅 تاريخ الانتهاء: [التاريخ]\n🔑 الإيميل: [الإيميل]\n\nيمكنك الآن الدخول والاستمتاع بجميع المميزات 🚀',
+      received: 'مرحباً [الاسم] 👋\n\nاستلمنا طلب اشتراكك في نجوم ✅\n\nسيتم مراجعة التحويل وتفعيل حسابك خلال ساعتين إن شاء الله ⏱️\n\nرقم طلبك: #[رقم_الطلب]',
+      remind: 'مرحباً [الاسم] 👋\n\nاشتراكك في نجوم سينتهي بعد 3 أيام ⚠️\n\nلتجديد اشتراكك:\n💳 حوّل 500 دج لحساب BaridiMob:\n📮 123456789 / 01',
+      reject: 'مرحباً [الاسم] 👋\n\nنأسف، لم نتمكن من التحقق من التحويل ❌\n\nيرجى إرسال إشعار واضح من تطبيق BaridiMob'
+    };
+    navigator.clipboard.writeText(msgs[type]).catch(() => {});
+    showToast('📋 تم نسخ الرسالة!');
+  }
+
+  function openWA() {
+    const num = document.getElementById('waTarget').value.replace(/\s/g, '').replace(/^0/, '213');
+    if (!num) { showToast('⚠️ أدخل رقم الهاتف أولاً'); return; }
+    window.open('https://wa.me/' + num);
+  }
+
+  function copySheetFormula() {
+    const headers = 'رقم الطلب\tالاسم\tالهاتف\tالإيميل\tالخطة\tالمبلغ\tالحالة\tتاريخ البداية\tتاريخ الانتهاء';
+    navigator.clipboard.writeText(headers).catch(() => {});
+    showToast('📋 تم نسخ عناوين الجدول!');
+  }
+
+  function exportCSV() {
+    const headers = ['رقم الطلب','الاسم','الهاتف','الإيميل','الخطة','المبلغ','الحالة','التاريخ'];
+    const rows = orders.map(o => [o.id, o.name, o.phone, o.email, o.plan === 'pro' ? 'برو' : 'سنوي', o.amount, o.status, o.date]);
+    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+    a.download = 'نجوم-المشتركين.csv';
+    a.click();
+    showToast('📥 تم تصدير الملف!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  renderOrders();
+</script>
+</body>
+</html>
